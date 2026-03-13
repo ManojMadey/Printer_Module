@@ -1,9 +1,12 @@
-import { PrinterDevice, PrinterCapability, PrinterStatus } from '../models/printer';
+import { PrinterDevice } from '../models/printer';
+import { PrinterCapability } from '../models/capability';
+import { PrinterStatus } from '../models/status';
 import { NormalizedReceiptPayload } from '../models/receipt';
 import { NormalizedLabelPayload } from '../models/label';
-import { PrintJobResult, PrintJob } from '../models/result';
-import { PrintJobOptions } from '../models/job';
-import { DeviceEventType, JobEventType } from '../events';
+import { PrintJobResult } from '../models/result';
+import { PrintJob, PrintJobOptions } from '../models/job';
+import { DeviceEventType } from '../events/device-event';
+import { JobEventType } from '../events/job-event';
 
 /**
  * Main entry point for all printer operations.

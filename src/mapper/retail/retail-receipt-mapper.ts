@@ -71,14 +71,8 @@ export class RetailReceiptMapper {
         percent: t.taxPercent,
         amount: t.taxAmount,
       })),
-      grandTotal: bill.grandTotal,
       roundOff: bill.roundOff,
-      payments: bill.payments.map((p) => ({
-        mode: p.paymentMode,
-        amount: p.amountPaid,
-        reference: p.transactionId ?? p.upiRef,
-        change: p.changeReturned,
-      })),
+      total: bill.grandTotal,
     };
 
     // Barcode for bill number
@@ -93,31 +87,17 @@ export class RetailReceiptMapper {
     sections.push({ type: 'text', content: 'Thank you! Visit again.', alignment: 'center', fontSize: 'small' });
 
     return {
-      header: {
-        storeName: bill.storeName,
-        storeAddress: bill.storeAddress,
-        storePhone: bill.storePhone,
-        gstin: bill.storeGstin,
-        logoBase64: bill.logoBase64,
-      },
-      billInfo: {
-        billNumber: bill.billNumber,
-        billDate: bill.billDate,
-        cashierName: bill.cashierName,
-      },
+      header: sections,
       items,
       totals,
-      sections,
-      footer: {
-        note: bill.footerNote,
-        thankYouMessage: 'Thank you! Visit again.',
-      },
+      footer: bill.footerNote ? [{ type: 'text' as const, content: bill.footerNote, alignment: 'center' as const }] : undefined,
       extensions: {
-        retailData: {
-          isRefund: bill.isRefund,
-          refundBillNumber: bill.refundBillNumber,
+        invoiceData: {
+          invoiceNumber: bill.billNumber,
+          invoiceDate: bill.billDate,
+          refundNumber: bill.isRefund ? bill.refundBillNumber : undefined,
         },
       },
-    } as NormalizedReceiptPayload;
+    };
   }
 }

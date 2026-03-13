@@ -1,9 +1,6 @@
 import { NormalizedLabelPayload } from '@domain/index';
 import { RetailLabelData } from './retail-models';
 
-/**
- * Maps Retail POS item data into a NormalizedLabelPayload.
- */
 export class RetailLabelMapper {
   map(item: RetailLabelData): NormalizedLabelPayload {
     const additionalInfo = new Map<string, string>();
@@ -27,11 +24,7 @@ export class RetailLabelMapper {
       productName: item.itemName,
       additionalInfo,
       extensions: {
-        retailData: {
-          batchNumber: item.batchNumber,
-          expiryDate: item.expiryDate,
-          hsnCode: item.hsnCode,
-        },
+        metadata: { hsnCode: item.hsnCode, batchNumber: item.batchNumber },
       },
     };
   }

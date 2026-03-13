@@ -1,9 +1,6 @@
 import { NormalizedLabelPayload } from '@domain/index';
 import { DinoLabelData } from './dino-models';
 
-/**
- * Maps Dino POS item data into a NormalizedLabelPayload.
- */
 export class DinoLabelMapper {
   map(item: DinoLabelData): NormalizedLabelPayload {
     const additionalInfo = new Map<string, string>();
@@ -19,10 +16,7 @@ export class DinoLabelMapper {
       productName: item.itemName,
       additionalInfo,
       extensions: {
-        dinoData: {
-          itemId: item.itemId,
-          category: item.category,
-        },
+        metadata: { itemId: item.itemId, category: item.category },
       },
     };
   }
