@@ -1,0 +1,69 @@
+{
+  "name": "@nukkadshops/printer-module",
+  "version": "1.0.0",
+  "description": "Cross-platform printer module for Retail POS and Dino POS on Android and Windows",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist/",
+    "android/",
+    "windows/",
+    "src/"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "watch": "tsc --watch",
+    "test": "jest",
+    "test:watch": "jest --watch",
+    "test:coverage": "jest --coverage",
+    "test:unit": "jest test/unit",
+    "test:integration": "jest test/integration",
+    "test:contract": "jest test/contract",
+    "lint": "eslint src/**/*.ts",
+    "lint:fix": "eslint src/**/*.ts --fix",
+    "format": "prettier --write src/**/*.ts test/**/*.ts",
+    "typecheck": "tsc --noEmit",
+    "clean": "rm -rf dist/",
+    "prepublishOnly": "npm run build && npm run test"
+  },
+  "keywords": [
+    "printer",
+    "thermal",
+    "receipt",
+    "label",
+    "pos",
+    "react-native",
+    "android",
+    "windows",
+    "cross-platform",
+    "esc-pos",
+    "zpl",
+    "nukkad"
+  ],
+  "author": "Nukkad Shops",
+  "license": "MIT",
+  "dependencies": {
+    "uuid": "^9.0.0"
+  },
+  "devDependencies": {
+    "@types/jest": "^29.0.0",
+    "@types/node": "^20.0.0",
+    "@types/react": "^18.2.0",
+    "@types/react-native": "^0.73.0",
+    "@typescript-eslint/eslint-plugin": "^6.0.0",
+    "@typescript-eslint/parser": "^6.0.0",
+    "eslint": "^8.0.0",
+    "jest": "^29.0.0",
+    "prettier": "^3.0.0",
+    "ts-jest": "^29.0.0",
+    "typescript": "^5.0.0"
+  },
+  "peerDependencies": {
+    "react": ">=18.0.0",
+    "react-native": ">=0.70.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ManojMadey/Printer_Module.git"
+  }
+}
