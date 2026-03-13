@@ -1,4 +1,4 @@
-import { IPrinterService, PrinterStatus, PrinterCapability } from '@domain/index';
+import type { IPrinterService, PrinterStatus, PrinterCapability } from '@domain/index';
 
 /**
  * Use case: Get current status of a printer.

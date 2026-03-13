@@ -1,6 +1,6 @@
 import { v4 as uuidv4 } from 'uuid';
 import { EventEmitter } from 'events';
-import {
+import type {
   IPrinterService,
   PrinterServiceOptions,
   IPrinterAdapter,
@@ -12,7 +12,8 @@ import {
   NormalizedLabelPayload,
   PrintJobResult,
   PrintJob,
-  PrintJobOptions,
+  PrintJobOptions} from '@domain/index';
+import {
   PrintJobStatus,
   PrintJobType,
   PrintJobBuilder,
@@ -25,7 +26,6 @@ import {
   validateLabelPayload
 } from '@domain/index';
 import { MockAdapter } from '@infrastructure/adapter';
-import { EscPosRenderer, LabelRenderer } from '@infrastructure/renderer';
 
 /**
  * Main entry point for printer operations.

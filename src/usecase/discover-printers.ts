@@ -1,4 +1,4 @@
-import { IPrinterService, PrinterDevice } from '@domain/index';
+import type { IPrinterService, PrinterDevice } from '@domain/index';
 
 /**
  * Use case: Discover all available printers.

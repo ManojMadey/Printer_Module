@@ -1,4 +1,4 @@
-import { IPrinterService } from '@domain/index';
+import type { IPrinterService } from '@domain/index';
 
 /**
  * Use case: Connect to a discovered printer by device ID.
